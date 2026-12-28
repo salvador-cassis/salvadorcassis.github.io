@@ -567,6 +567,19 @@ section > h2 {
   outline-offset: 3px;
 }
 
+/* HERO — contacto alternativo bajo el botón */
+
+.hero-alt {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.hero-alt a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* LO QUE HAGO */
 
 #practica article {
@@ -674,6 +687,18 @@ section > h2 {
     min-height: 100%;
     object-fit: cover;
   }
+}
+
+/* Educación artística — invitación al inicio */
+
+.page-intro {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-intro p {
+  font-size: 1.05rem;
+  max-width: 60ch;
 }
 
 /* TRABAJO CON INSTITUCIONES */
@@ -1101,6 +1126,33 @@ body.lab-page footer {
   color: var(--color-text-muted);
   font-size: 0.95rem;
   margin-bottom: 0.75rem;
+}
+
+/* WhatsApp flotante: siempre a mano para escribir */
+
+.whatsapp-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+  transition: background-color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: var(--color-accent-hover);
+  opacity: 1;
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* --------------------
