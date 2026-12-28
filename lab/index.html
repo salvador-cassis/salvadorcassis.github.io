@@ -10,268 +10,299 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://salvadorcassis.com/lab/">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://salvadorcassis.com/lab/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><rect x='10' y='20' width='80' height='26' fill='%230000ff'/><rect x='10' y='58' width='38' height='22' fill='%23ffff00'/><rect x='52' y='58' width='38' height='22' fill='%2300ffff'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♪</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Strichpunkt+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    /* ============================================================
-       TELETEXTO — tokens
-    ============================================================ */
-    :root {
-      --tt-black:   #000000;
-      --tt-white:   #ffffff;
-      --tt-yellow:  #ffff00;
-      --tt-cyan:    #00ffff;
-      --tt-green:   #00ff00;
-      --tt-magenta: #ff00ff;
-      --tt-red:     #e00000;
-      --tt-blue:    #0000ff;
-      --tt-dim:     #b8b8b8;
 
-      --font-tt: 'VT323', ui-monospace, 'Courier New', monospace;
-      --page: 60rem;
-      --gutter: clamp(16px, 4vw, 40px);
-    }
+    /* === GRID DE TARJETAS === */
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { background: var(--tt-black); scroll-behavior: smooth; }
-
-    body {
-      background: var(--tt-black);
-      color: var(--tt-white);
-      font-family: var(--font-tt);
-      font-size: 22px;
-      line-height: 1.15;
-      -webkit-font-smoothing: none;
-      font-smooth: never;
-      text-rendering: optimizeSpeed;
-    }
-
-    @media (min-width: 768px) { body { font-size: 26px; } }
-
-    a { color: inherit; text-decoration: none; }
-    ul, ol { list-style: none; }
-
-    :focus-visible { outline: 3px solid var(--tt-yellow); outline-offset: 2px; }
-
-    .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
-
-    .skip-link {
-      position: absolute; left: var(--gutter); top: -100px; z-index: 500;
-      background: var(--tt-yellow); color: var(--tt-black); padding: 4px 12px;
-    }
-    .skip-link:focus { top: 0; }
-
-    /* ============================================================
-       LÍNEA DE CABECERA (como la fila 0 del teletexto)
-    ============================================================ */
-    .status {
-      display: flex; flex-wrap: wrap; gap: 0 1.2ch; align-items: baseline;
-      padding-top: 18px; padding-bottom: 6px;
-    }
-    .status .pg   { color: var(--tt-white); }
-    .status .pg b { color: var(--tt-yellow); font-weight: 400; }
-    .status .site { color: var(--tt-white); }
-    .status .site:hover { color: var(--tt-yellow); }
-    .status .date { color: var(--tt-cyan); margin-left: auto; }
-    .status .clock { color: var(--tt-yellow); min-width: 8ch; }
-
-    /* Navegación: botones de colores (fastext) */
-    .fastext { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-    .fastext a {
-      display: block; padding: 10px 1.2ch 8px; min-height: 44px;
-      color: var(--tt-black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .fastext a:hover { filter: brightness(1.15); text-decoration: underline; text-underline-offset: 3px; }
-    .fastext li:nth-child(1) a { background: var(--tt-red); color: var(--tt-white); }
-    .fastext li:nth-child(2) a { background: var(--tt-green); }
-    .fastext li:nth-child(3) a { background: var(--tt-yellow); }
-    .fastext li:nth-child(4) a { background: var(--tt-cyan); }
-    .fastext a[aria-current="page"]::before { content: '▸'; }
-
-    @media (max-width: 560px) {
-      .fastext { grid-template-columns: repeat(2, 1fr); }
-      .status .date { margin-left: 0; }
-    }
-
-    /* ============================================================
-       PORTADA
-    ============================================================ */
-    .masthead { margin-top: 22px; }
-
-    .band-title {
-      background: var(--tt-blue); color: var(--tt-yellow);
-      padding: 0.15em 1ch 0.2em;
-      overflow: hidden;
-    }
-    .band-title h1 {
-      font-weight: 400;
-      font-size: clamp(3rem, 12vw, 5.2rem);
-      line-height: 1;
-      letter-spacing: 0.01em;
-    }
-    /* doble altura del teletexto: cada línea se estira y reserva su alto */
-    .band-title h1 span {
-      display: block; height: 1.55em;
-      transform: scaleY(1.6); transform-origin: top left;
-    }
-    @media (min-width: 900px) {
-      .band-title h1 span { display: inline-block; margin-right: 0.5ch; }
-    }
-
-    .intro { padding: 18px 1ch 0; max-width: 46ch; }
-    .intro .kicker { color: var(--tt-cyan); }
-    .intro p + p { margin-top: 10px; }
-
-    /* Compás de doce (decorativo, cuenta solo) */
-    .compas { margin-top: 28px; padding: 0 1ch; }
-    .compas-label { color: var(--tt-green); margin-bottom: 6px; }
-    .beats {
-      display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px;
-      font-size: clamp(1.4rem, 3.4vw, 2rem);
-    }
-    .beats span {
-      display: block; text-align: center; padding: 4px 0 2px;
-      color: var(--tt-white); border: 2px solid transparent;
-    }
-    .beats .acc { color: var(--tt-yellow); }
-    .beats .on { background: var(--tt-cyan); color: var(--tt-black); }
-    .beats .acc.on { background: var(--tt-yellow); }
-    .compas-note { color: var(--tt-dim); margin-top: 6px; font-size: 0.85em; }
-
-    @media (max-width: 560px) {
-      .beats { grid-template-columns: repeat(6, 1fr); }
-    }
-
-    /* ============================================================
-       ÍNDICE DE PÁGINAS
-    ============================================================ */
-    .section { margin-top: 40px; }
-
-    .band {
-      display: flex; justify-content: space-between; gap: 1ch;
-      background: var(--tt-red); color: var(--tt-white);
-      padding: 8px 1ch 6px;
-    }
-    .band h2 { font-size: 1em; font-weight: 400; }
-    .band-note { padding: 10px 1ch 0; color: var(--tt-dim); max-width: 52ch; }
-
-    .index li { border-bottom: 2px dotted #3a3a3a; }
-
-    .entry {
+    .tool-grid {
       display: grid;
-      grid-template-columns: 4ch 1fr auto;
-      grid-template-areas:
-        "num name open"
-        ".   desc open";
-      column-gap: 1.2ch;
-      width: 100%;
-      padding: 14px 1ch 12px;
-      background: none; border: 0; color: inherit;
-      font: inherit; text-align: left; cursor: pointer;
-    }
-    .entry .num  { grid-area: num;  color: var(--tt-cyan); }
-    .entry .name { grid-area: name; color: var(--tt-white); font-size: 1.45em; line-height: 1; }
-    .entry .desc { grid-area: desc; color: var(--tt-magenta); margin-top: 4px; }
-    .entry .open {
-      grid-area: open; align-self: center;
-      color: var(--tt-yellow); white-space: nowrap;
-      border: 2px solid var(--tt-yellow); padding: 8px 1.4ch 6px;
-    }
-    .entry:hover, .entry:focus-visible { background: var(--tt-white); outline: none; }
-    .entry:hover .num, .entry:focus-visible .num,
-    .entry:hover .name, .entry:focus-visible .name { color: var(--tt-black); }
-    .entry:hover .desc, .entry:focus-visible .desc { color: #a000a0; }
-    .entry:hover .open, .entry:focus-visible .open {
-      background: var(--tt-black); color: var(--tt-yellow); border-color: var(--tt-black);
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 0;
     }
 
-    @media (max-width: 560px) {
-      .entry {
-        grid-template-columns: 3.6ch 1fr;
-        grid-template-areas:
-          "num name"
-          ".   desc"
-          ".   open";
+    @media (min-width: 560px) {
+      .tool-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .entry .open { justify-self: start; margin-top: 10px; }
     }
 
-    .keyhint {
-      margin-top: 30px; padding: 0 1ch; color: var(--tt-yellow);
-      display: none;
+    /* === TARJETA === */
+
+    .tool-card {
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      background-color: var(--color-surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
-    .keyhint .typed { color: var(--tt-white); letter-spacing: 0.1em; }
-    .cursor { animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { visibility: hidden; } }
-    @media (hover: hover) and (pointer: fine) { .keyhint { display: block; } }
+
+    .tool-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Botón invisible que cubre toda la tarjeta */
+    .card-trigger {
+      position: absolute;
+      inset: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: inherit;
+      z-index: 1;
+    }
+
+    .card-trigger:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: -3px;
+      border-radius: 10px;
+    }
+
+    /* El contenido visual queda encima del botón */
+    .tool-visual,
+    .tool-body {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* === CUERPO DE LA TARJETA === */
+
+    .tool-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-grow: 1;
+    }
+
+    .tool-tags {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: var(--fw-semibold);
+      color: var(--color-text);
+      margin-bottom: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .tool-description {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      flex-grow: 1;
+      margin-bottom: 0;
+      max-width: none;
+    }
+
+    /* CTA: solo visual, no interactivo (el trigger cubre toda la tarjeta) */
+    .tool-cta-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: var(--fw-semibold);
+      color: #fff;
+      background-color: var(--color-accent);
+      border-radius: 6px;
+      align-self: flex-start;
+      transition: background-color 0.2s ease;
+    }
+
+    .tool-card:hover .tool-cta-label {
+      background-color: var(--color-accent-hover);
+    }
+
+    /* === ETIQUETAS === */
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: var(--fw-bold);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background-color: var(--color-accent-ui);
+      color: #fff;
+    }
+
+    .tag-experimental {
+      background-color: var(--color-text-muted);
+      color: var(--color-bg);
+    }
+
+    .tool-date {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+    }
+
+    /* === SECCIÓN LABORATORIO === */
+
+    #laboratorio {
+      padding-top: 3rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    #laboratorio .tool-card {
+      background-color: var(--color-bg);
+    }
+
+    /* === INTRO === */
+
+    #intro {
+      padding-bottom: 1.5rem;
+    }
+
+    #intro p {
+      margin-bottom: 0;
+    }
+
+
 
     /* ============================================================
-       PIE
+       DRAWER (panel que sube desde abajo)
     ============================================================ */
-    footer.wrap {
-      margin-top: 56px; padding-bottom: 32px;
-    }
-    footer .rule { height: 6px; background: var(--tt-blue); margin-bottom: 14px; }
-    footer p { padding: 0 1ch; max-width: 56ch; }
-    footer p + p { margin-top: 8px; }
-    footer a { color: var(--tt-cyan); text-decoration: underline; text-underline-offset: 3px; }
-    footer a:hover { color: var(--tt-yellow); }
-    footer .copy { color: var(--tt-dim); }
 
-    /* ============================================================
-       PANEL (sube desde abajo con la herramienta)
-    ============================================================ */
     .tool-overlay {
-      position: fixed; inset: 0; z-index: 300;
-      background: rgba(0, 0, 0, 0.7);
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.25s steps(3);
+      position: fixed;
+      inset: 0;
+      background-color: rgba(30, 18, 8, 0.45);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
-    .tool-overlay.visible { opacity: 1; pointer-events: auto; }
+
+    .tool-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
     .tool-drawer {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
-      max-width: var(--page); margin: 0 auto;
-      height: 90dvh;
-      background: var(--tt-black);
-      border: 3px solid var(--tt-blue); border-bottom: 0;
-      display: flex; flex-direction: column;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      /* en desktop, respetar max-width del body */
+      max-width: var(--max-width);
+      margin: 0 auto;
+      height: 88dvh;
+      background-color: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
       transform: translateY(100%);
-      transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: var(--shadow-drawer);
     }
-    .tool-drawer.open { transform: translateY(0); }
 
+    .tool-drawer.open {
+      transform: translateY(0);
+    }
+
+    /* Barra de arrastre visual */
     .drawer-handle-bar {
-      display: flex; justify-content: center; padding: 8px 0 6px;
-      cursor: grab; touch-action: none; flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0.75rem 0 0.5rem;
+      flex-shrink: 0;
+      cursor: grab;
+      touch-action: none;
     }
-    .drawer-handle-bar:active { cursor: grabbing; }
-    .drawer-handle-bar span { width: 48px; height: 6px; background: var(--tt-blue); }
 
+    .drawer-handle-bar:active {
+      cursor: grabbing;
+    }
+
+    .drawer-handle-bar span {
+      width: 36px;
+      height: 4px;
+      background-color: var(--color-border);
+      border-radius: 2px;
+    }
+
+    /* Header del drawer */
     .drawer-header {
-      display: flex; align-items: stretch; justify-content: space-between; gap: 1ch;
-      background: var(--tt-blue); flex-shrink: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--color-border);
+      flex-shrink: 0;
     }
-    .drawer-title { color: var(--tt-yellow); padding: 10px 1.2ch 8px; align-self: center; }
-    .drawer-title .p { color: var(--tt-white); margin-right: 1ch; }
+
+    .drawer-header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: var(--fw-semibold);
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+
     .drawer-close {
-      font: inherit; color: var(--tt-white); background: var(--tt-red);
-      border: 0; padding: 0 1.4ch; min-height: 44px; cursor: pointer;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border);
+      background: none;
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s, color 0.15s, background-color 0.15s;
     }
-    .drawer-close:hover { background: var(--tt-white); color: var(--tt-red); }
 
-    .drawer-frame { width: 100%; flex-grow: 1; border: 0; display: block; background: var(--tt-white); }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .cursor { animation: none; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    .drawer-close:hover {
+      border-color: var(--color-text);
+      color: var(--color-text);
+      background-color: var(--color-surface);
     }
+
+    /* Iframe de la herramienta */
+    .drawer-frame {
+      width: 100%;
+      flex-grow: 1;
+      border: none;
+      display: block;
+    }
+
   </style>
 </head>
 
@@ -279,175 +310,202 @@
 
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-  <header class="wrap">
-    <div class="status">
-      <span class="pg" aria-hidden="true">P<b id="pageNum">100</b></span>
-      <a href="/" class="site">SALVADOR CASSIS</a>
-      <span class="date" id="ttDate" aria-hidden="true"></span>
-      <span class="clock" id="ttClock" aria-hidden="true"></span>
-    </div>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <a href="/" class="site-name">Salvador Cassis</a>
+        <p class="site-tagline">Artista-educador</p>
+      </div>
 
-    <nav aria-label="Navegación principal">
-      <ul class="fastext">
-        <li><a href="/#practica">Lo que hago</a></li>
-        <li><a href="/educacion-artistica/">Educación</a></li>
-        <li><a href="/lab/" aria-current="page">Herramientas</a></li>
-        <li><a href="/#contacto">Contacto</a></li>
-      </ul>
-    </nav>
+      <button type="button" class="menu-toggle" aria-label="Menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+      </button>
+
+      <nav id="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="/#practica">Lo que hago</a></li>
+          <li><a href="/educacion-artistica/">Educación artística</a></li>
+          <li><a href="/lab/" aria-current="page">Herramientas</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main id="contenido" class="wrap">
+  <!-- MAIN -->
+  <main id="contenido">
 
-    <section class="masthead" aria-labelledby="titulo">
-      <div class="band-title">
-        <h1 id="titulo"><span>CAJA DE</span> <span>HERRAMIENTAS</span></h1>
-      </div>
-      <div class="intro">
-        <p class="kicker">Herramientas para practicar música</p>
-        <p>Una colección de aplicaciones que uso en mi práctica como músico y educador. Todo gratis, sin instalar nada.</p>
-      </div>
+    <section id="intro">
+      <h1>Caja de Herramientas</h1>
+      <p class="hero-subtitle">Herramientas para practicar música</p>
+      <p>Una colección de aplicaciones que uso en mi práctica como músico y educador. Todo gratis, sin instalar nada.</p>
+    </section>
 
-      <div class="compas" aria-hidden="true">
-        <p class="compas-label">COMPÁS DE DOCE</p>
-        <div class="beats" id="beats">
-          <span>01</span><span>02</span><span class="acc">03</span><span>04</span><span>05</span><span class="acc">06</span><span>07</span><span class="acc">08</span><span>09</span><span class="acc">10</span><span>11</span><span class="acc">12</span>
-        </div>
+    <section id="herramientas">
+      <h2>Herramientas</h2>
+      <div class="tool-grid">
+
+        <!-- METRÓNOMO FLAMENCO -->
+        <article class="tool-card">
+          <button type="button" class="card-trigger"
+            data-src="./metronomo/"
+            data-title="Metrónomo flamenco"
+            aria-label="Abrir Metrónomo flamenco"
+            aria-haspopup="dialog"
+          ></button>
+
+          <div class="tool-body">
+            <h3>Metrónomo flamenco</h3>
+            <span class="tool-cta-label" aria-hidden="true">Abrir herramienta →</span>
+          </div>
+        </article>
+
+        <!-- SOLO COMPÁS -->
+        <article class="tool-card">
+          <button type="button" class="card-trigger"
+            data-src="./solo-compas/"
+            data-title="Solo compás"
+            aria-label="Abrir Solo compás"
+            aria-haspopup="dialog"
+          ></button>
+
+          <div class="tool-body">
+            <h3>Solo compás</h3>
+            <span class="tool-cta-label" aria-hidden="true">Abrir herramienta →</span>
+          </div>
+        </article>
+
+        <!-- PANDERO DE CUECA -->
+        <article class="tool-card">
+          <button type="button" class="card-trigger"
+            data-src="./pandero-web/bare.html"
+            data-title="Pandero de cueca"
+            aria-label="Abrir Pandero de cueca"
+            aria-haspopup="dialog"
+          ></button>
+
+          <div class="tool-body">
+            <h3>Pandero de cueca</h3>
+            <span class="tool-cta-label" aria-hidden="true">Abrir herramienta →</span>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <section class="section" aria-labelledby="h-herramientas">
-      <div class="band"><h2 id="h-herramientas">HERRAMIENTAS</h2><span aria-hidden="true">PÁG</span></div>
-      <ul class="index">
-        <li>
-          <button type="button" class="entry card-trigger" data-page="101"
-            data-src="./metronomo/" data-title="Metrónomo flamenco" aria-haspopup="dialog">
-            <span class="num" aria-hidden="true">101</span>
-            <span class="name">Metrónomo flamenco</span>
-            <span class="open" aria-hidden="true">Abrir ▸</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="entry card-trigger" data-page="102"
-            data-src="./solo-compas/" data-title="Solo compás" aria-haspopup="dialog">
-            <span class="num" aria-hidden="true">102</span>
-            <span class="name">Solo compás</span>
-            <span class="open" aria-hidden="true">Abrir ▸</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="entry card-trigger" data-page="103"
-            data-src="./pandero-web/bare.html" data-title="Pandero de cueca" aria-haspopup="dialog">
-            <span class="num" aria-hidden="true">103</span>
-            <span class="name">Pandero de cueca</span>
-            <span class="open" aria-hidden="true">Abrir ▸</span>
-          </button>
-        </li>
-      </ul>
-    </section>
+    <section id="laboratorio">
+      <h2>Laboratorio</h2>
+      <p>Exploración con código y sonido. Piezas experimentales, sin un uso práctico específico definido.</p>
+      <div class="tool-grid">
 
-    <section class="section" aria-labelledby="h-laboratorio">
-      <div class="band"><h2 id="h-laboratorio">LABORATORIO</h2><span aria-hidden="true">PÁG</span></div>
-      <p class="band-note">Exploración con código y sonido. Piezas experimentales, sin un uso práctico específico definido.</p>
-      <ul class="index">
-        <li>
-          <button type="button" class="entry card-trigger" data-page="201"
-            data-src="./piezas/tangos-1/bare.html" data-title="Tangos 1" aria-haspopup="dialog">
-            <span class="num" aria-hidden="true">201</span>
-            <span class="name">Tangos 1</span>
-            <span class="open" aria-hidden="true">Abrir ▸</span>
-          </button>
-        </li>
-      </ul>
-    </section>
+        <!-- TANGOS 1 -->
+        <article class="tool-card">
+          <button type="button" class="card-trigger"
+            data-src="./piezas/tangos-1/bare.html"
+            data-title="Tangos 1"
+            aria-label="Abrir Tangos 1"
+            aria-haspopup="dialog"
+          ></button>
 
-    <p class="keyhint" aria-hidden="true">También puedes teclear el número de página: <span class="typed" id="typed">___</span><span class="cursor">█</span></p>
+          <div class="tool-body">
+            <h3>Tangos 1</h3>
+            <span class="tool-cta-label" aria-hidden="true">Abrir pieza →</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
 
   </main>
 
-  <footer class="wrap">
-    <div class="rule" aria-hidden="true"></div>
+  <footer>
     <p>Si quieres apoyar este trabajo, la mejor forma es compartiendo estas herramientas con otras personas. Cualquier sugerencia a <a href="mailto:hola@salvadorcassis.com">hola@salvadorcassis.com</a></p>
-    <p class="copy">© 2026 · Salvador Cassis</p>
+    <p>© 2026 · Salvador Cassis</p>
   </footer>
 
-  <!-- Fondo oscuro detrás del panel -->
+  <!-- OVERLAY oscuro detrás del drawer -->
   <div class="tool-overlay" id="toolOverlay" aria-hidden="true"></div>
 
-  <!-- Panel que sube desde abajo con la herramienta -->
+  <!-- DRAWER: panel que sube desde abajo con la herramienta -->
   <div class="tool-drawer" id="toolDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
     <div class="drawer-handle-bar" aria-hidden="true"><span></span></div>
     <div class="drawer-header">
-      <p class="drawer-title"><span class="p" id="drawerPage" aria-hidden="true"></span><span id="drawerTitle"></span></p>
-      <button type="button" class="drawer-close" id="drawerClose" aria-label="Cerrar herramienta">✕ Cerrar</button>
+      <div class="drawer-header-text">
+        <p class="drawer-title" id="drawerTitle"></p>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Cerrar herramienta">✕</button>
     </div>
-    <iframe class="drawer-frame" id="drawerFrame" title="Herramienta musical" allow="autoplay"></iframe>
+    <iframe
+      class="drawer-frame"
+      id="drawerFrame"
+      title="Herramienta musical"
+      allow="autoplay"
+    ></iframe>
   </div>
 
   <script>
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* --- Fecha y hora de la cabecera --- */
-    const DIAS  = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
-    const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-    const dateEl = document.getElementById('ttDate');
-    const clockEl = document.getElementById('ttClock');
-    function tickClock() {
-      const d = new Date();
-      dateEl.textContent = `${DIAS[d.getDay()]} ${String(d.getDate()).padStart(2, '0')} ${MESES[d.getMonth()]}`;
-      clockEl.textContent = d.toTimeString().slice(0, 8);
-    }
-    tickClock();
-    setInterval(tickClock, 1000);
-
-    /* --- Compás de doce que cuenta solo --- */
-    const beats = Array.from(document.querySelectorAll('#beats span'));
-    if (!reduceMotion) {
-      let b = -1;
-      setInterval(() => {
-        if (b >= 0) beats[b].classList.remove('on');
-        b = (b + 1) % beats.length;
-        beats[b].classList.add('on');
-      }, 300);
+    /* --- Menú hamburguesa --- */
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#main-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('active');
+      });
+      nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (nav.classList.contains('active')) {
+            toggle.setAttribute('aria-expanded', 'false');
+            nav.classList.remove('active');
+          }
+        });
+      });
     }
 
-    /* --- Panel --- */
+    /* --- Drawer --- */
     const drawer   = document.getElementById('toolDrawer');
     const overlay  = document.getElementById('toolOverlay');
     const frame    = document.getElementById('drawerFrame');
     const titleEl  = document.getElementById('drawerTitle');
-    const pageEl   = document.getElementById('drawerPage');
-    const pageNum  = document.getElementById('pageNum');
     const closeBtn = document.getElementById('drawerClose');
-    const main     = document.querySelector('main');
-    const header   = document.querySelector('header');
 
     let lastTrigger = null;
 
+    /* Elementos focusables dentro del drawer */
     function getFocusable() {
-      return Array.from(drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      return Array.from(drawer.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ));
     }
 
+    /* Focus trap: mantiene el foco dentro del drawer mientras está abierto */
     function handleFocusTrap(e) {
       if (e.key !== 'Tab') return;
-      const f = getFocusable();
-      if (!f.length) return;
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      const focusable = getFocusable();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last  = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+      }
     }
 
-    function openDrawer(trigger) {
-      lastTrigger = trigger;
-      titleEl.textContent = trigger.dataset.title;
-      pageEl.textContent = 'P' + trigger.dataset.page;
-      pageNum.textContent = trigger.dataset.page;
-      frame.src = trigger.dataset.src;
+    function openDrawer(src, title, trigger) {
+      lastTrigger = trigger || null;
+      titleEl.textContent = title;
+      frame.src = src;
       drawer.hidden = false;
+      /* limpiar cualquier transform/transition residual de un arrastre previo */
       drawer.style.transform = '';
       drawer.style.transition = '';
-      main.setAttribute('aria-hidden', 'true');
-      header.setAttribute('aria-hidden', 'true');
+      /* ocultar el fondo a lectores de pantalla mientras el modal está abierto */
+      document.querySelector('main').setAttribute('aria-hidden', 'true');
+      document.querySelector('header').setAttribute('aria-hidden', 'true');
+      /* doble rAF para que el navegador pinte `hidden=false` antes de la transición */
       requestAnimationFrame(() => requestAnimationFrame(() => {
         drawer.classList.add('open');
         overlay.classList.add('visible');
@@ -462,10 +520,12 @@
       overlay.classList.remove('visible');
       document.body.style.overflow = '';
       drawer.removeEventListener('keydown', handleFocusTrap);
-      main.removeAttribute('aria-hidden');
-      header.removeAttribute('aria-hidden');
-      pageNum.textContent = '100';
+      /* restaurar acceso al fondo para lectores de pantalla */
+      document.querySelector('main').removeAttribute('aria-hidden');
+      document.querySelector('header').removeAttribute('aria-hidden');
+      /* devolver foco al trigger que abrió el drawer */
       if (lastTrigger) lastTrigger.focus();
+      /* esperar que termine la transición antes de ocultar y limpiar iframe */
       drawer.addEventListener('transitionend', function onEnd() {
         drawer.hidden = true;
         frame.src = '';
@@ -473,8 +533,11 @@
       });
     }
 
-    const triggers = Array.from(document.querySelectorAll('.card-trigger'));
-    triggers.forEach(btn => btn.addEventListener('click', () => openDrawer(btn)));
+    document.querySelectorAll('.card-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openDrawer(btn.dataset.src, btn.dataset.title, btn);
+      });
+    });
 
     closeBtn.addEventListener('click', closeDrawer);
     overlay.addEventListener('click', closeDrawer);
@@ -482,52 +545,34 @@
       if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
     });
 
-    /* --- Teclear el número de página (opcional) --- */
-    const typedEl = document.getElementById('typed');
-    let typed = '';
-    let typedTimer = null;
-    document.addEventListener('keydown', e => {
-      if (drawer.classList.contains('open')) return;
-      if (e.metaKey || e.ctrlKey || e.altKey || !/^\d$/.test(e.key)) return;
-      typed = (typed + e.key).slice(0, 3);
-      typedEl.textContent = typed.padEnd(3, '_');
-      pageNum.textContent = typed.padEnd(3, '_');
-      clearTimeout(typedTimer);
-      if (typed.length === 3) {
-        const hit = triggers.find(t => t.dataset.page === typed);
-        typedTimer = setTimeout(() => {
-          typed = '';
-          typedEl.textContent = '___';
-          if (hit) openDrawer(hit); else pageNum.textContent = '100';
-        }, 250);
-      } else {
-        typedTimer = setTimeout(() => { typed = ''; typedEl.textContent = '___'; pageNum.textContent = '100'; }, 2500);
-      }
-    });
-
-    /* --- Arrastrar la barra hacia abajo para cerrar --- */
+    /* --- Arrastrar la barra hacia abajo para cerrar (bottom sheet) --- */
     const handleBar = drawer.querySelector('.drawer-handle-bar');
-    const CLOSE_THRESHOLD = 110;
-    let dragStartY = 0, dragging = false;
+    const CLOSE_THRESHOLD = 110; /* px arrastrados para que cierre */
+    let dragStartY = 0;
+    let dragging = false;
 
-    handleBar.addEventListener('pointerdown', e => {
+    handleBar.addEventListener('pointerdown', (e) => {
       dragging = true;
       dragStartY = e.clientY;
-      drawer.style.transition = 'none';
+      drawer.style.transition = 'none';       /* seguir el dedo sin lag */
       handleBar.setPointerCapture(e.pointerId);
     });
-    handleBar.addEventListener('pointermove', e => {
+
+    handleBar.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      drawer.style.transform = `translateY(${Math.max(0, e.clientY - dragStartY)}px)`;
+      const dy = Math.max(0, e.clientY - dragStartY); /* solo hacia abajo */
+      drawer.style.transform = `translateY(${dy}px)`;
     });
+
     function endDrag(e) {
       if (!dragging) return;
       dragging = false;
       const dy = Math.max(0, e.clientY - dragStartY);
-      drawer.style.transition = '';
-      drawer.style.transform = '';
-      if (dy > CLOSE_THRESHOLD) closeDrawer();
+      drawer.style.transition = '';            /* restaurar animación */
+      drawer.style.transform  = '';            /* volver a la posición de la clase */
+      if (dy > CLOSE_THRESHOLD) closeDrawer();  /* pasa el umbral → cerrar */
     }
+
     handleBar.addEventListener('pointerup', endDrag);
     handleBar.addEventListener('pointercancel', endDrag);
   </script>
